@@ -1,10 +1,10 @@
-# Seal Security for Gemini CLI
+# Seal Security for Gemini CLI and Antigravity
 
 **Trusted open source for the AI era.** Open source. Signed, sealed, delivered.
 
 [Seal Security](https://www.seal.security) fixes the exact open-source versions you run. A sealed version is your exact version plus the security patch: the upstream fix, backported to your version and verified against it. No migration, no code changes, no engineering time. Fix vulnerabilities now, and upgrade whenever it fits your roadmap.
 
-AI coding agents struggle with breaking upgrades. With this extension, Gemini CLI gets the sealed version instead of bumping dependencies and breaking builds. The extension connects Gemini CLI to Seal's MCP server and adds a skill, a context file and a command that tell it how to use it.
+AI coding agents struggle with breaking upgrades. With this extension, Gemini CLI and Antigravity get the sealed version instead of bumping dependencies and breaking builds. It connects them to Seal's MCP server and adds a skill and a rule that tell the agent how to use it.
 
 ## What you can do
 
@@ -24,6 +24,14 @@ Supported package managers include npm, PyPI, Maven, NuGet, Go, RubyGems and Com
 
 ## Install
 
+In Antigravity CLI:
+
+```bash
+agy plugin install https://github.com/seal-community/gemini-cli-extension
+```
+
+In Gemini CLI:
+
 ```bash
 gemini extensions install https://github.com/seal-community/gemini-cli-extension
 ```
@@ -32,7 +40,7 @@ Restart Gemini CLI, then run `/mcp list` to check that `seal-security` is connec
 
 ## Try it
 
-Run `/seal:check-dependencies` to check the project's lockfiles, or ask Gemini:
+Ask the agent to check this project's dependencies with Seal, or try:
 
 - "Our scanner flagged log4j-core 2.14.1, but we can't risk a major-version upgrade before our change freeze. Can we patch it in place?"
 - "Find security fixes for requests==2.25.1, urllib3==1.26.4 and jinja2==2.11.2 without disruptive upgrades."
@@ -42,22 +50,22 @@ Run `/seal:check-dependencies` to check the project's lockfiles, or ask Gemini:
 
 ## Signing in
 
-The extension connects to `https://mcp.sealsecurity.io/mcp/gemini`. Package lookups and documentation search work without signing in. To use your organization's data, run:
+The extension connects to `https://mcp.sealsecurity.io/mcp/gemini`. Package lookups and documentation search work without signing in. To use your organization's data, sign in with the same account you use for the Seal app:
 
-```
-/mcp auth seal-security
-```
+- In Antigravity, open `/plugin`, expand **seal-security** under Installed and choose **Sign in**.
+- In Gemini CLI, run `/mcp auth seal-security`.
 
-Gemini CLI opens Seal's sign-in page in your browser. You sign in with the same account you use for the Seal app.
+Either opens Seal's sign-in page in your browser.
 
 ## What's in this extension
 
 | Path | Purpose |
 |---|---|
-| `gemini-extension.json` | Extension manifest with Seal's MCP server |
-| `GEMINI.md` | Context that tells Gemini when to use Seal and how to sign in |
+| `.antigravity-plugin/plugin.json` | Antigravity plugin manifest |
+| `mcp_config.json` | Seal's MCP server for Antigravity |
+| `gemini-extension.json` | Gemini CLI extension manifest with Seal's MCP server |
+| `rules/seal-security.md` | When to use Seal and how to sign in (a rule in Antigravity, the context file in Gemini CLI) |
 | `skills/check-dependencies/SKILL.md` | How the agent checks dependencies, pins sealed versions and requests fixes |
-| `commands/seal/check-dependencies.toml` | The `/seal:check-dependencies` command |
 | `assets/logo.svg` | Logo |
 
 ## Support

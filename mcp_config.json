@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "seal-security": {
+      "serverUrl": "https://mcp.sealsecurity.io/mcp/gemini"
+    }
+  }
+}
