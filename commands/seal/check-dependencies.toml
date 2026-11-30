@@ -1,6 +1,0 @@
-description = "Check this project's open-source dependencies for vulnerabilities and find sealed versions with Seal"
-prompt = """
-Check this project's open-source dependencies with Seal, following the `check-dependencies` skill. Find the lockfiles in the workspace and check every exact package version they resolve. For each vulnerable package, report its open vulnerability count, highest score and the sealed version Seal recommends, with what that version fixes. Do not edit any files; when sealed versions are available, ask me whether to pin them.
-
-{{args}}
-"""

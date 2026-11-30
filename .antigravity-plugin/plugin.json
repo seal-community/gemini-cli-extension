@@ -1,0 +1,32 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "seal-security",
+  "displayName": "Seal Security",
+  "description": "Fix vulnerable open-source dependencies without upgrades: Seal backports security fixes to the exact package versions you already run.",
+  "version": "1.1.0",
+  "logo": "assets/logo.svg",
+  "author": {
+    "name": "Seal Security",
+    "url": "https://www.seal.security"
+  },
+  "suggestedPrompts": [
+    "Check this project's lockfiles for vulnerable dependencies and find sealed versions with Seal.",
+    "Our scanner flagged log4j-core 2.14.1, but we can't risk a major upgrade. Can we patch it in place?",
+    "We're stuck on AngularJS 1.8.3, which is end of life. What are our options besides a rewrite?"
+  ],
+  "homepage": "https://www.seal.security",
+  "repository": "https://github.com/seal-community/gemini-cli-extension",
+  "license": "MIT",
+  "keywords": [
+    "security",
+    "vulnerabilities",
+    "cve",
+    "open-source",
+    "dependencies",
+    "remediation",
+    "backport",
+    "end-of-life",
+    "sca",
+    "mcp"
+  ]
+}

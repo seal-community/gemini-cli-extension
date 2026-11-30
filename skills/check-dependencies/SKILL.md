@@ -29,7 +29,7 @@ If a known version has open vulnerabilities but no recommended version, say so. 
 
 ## Signing in
 
-Package lookups and documentation search work without an account. Tools for the user's organization (projects, vulnerable packages across projects, sealing rules, GitHub repositories, reports and fix requests) need the user to sign in to Seal. If such a call fails because the user is not signed in, ask them to run `/mcp auth seal-security`, which opens Seal's sign-in page in their browser, and then retry the call. Call those tools only when the user asks about their organization's data.
+Package lookups and documentation search work without an account. Tools for the user's organization (projects, vulnerable packages across projects, sealing rules, GitHub repositories, reports and fix requests) need the user to sign in to Seal. If such a call fails because the user is not signed in, ask them to sign in and then retry the call: in Gemini CLI they run `/mcp auth seal-security`; in Antigravity they open `/plugin`, expand seal-security under Installed and choose Sign in. Either opens Seal's sign-in page in their browser. Call those tools only when the user asks about their organization's data.
 
 For general questions about remediation approaches, coverage or integration, search Seal's documentation with `docs_searchDocumentation` and cite it.
 
@@ -41,7 +41,7 @@ Use Seal for these:
 - "Find security fixes for requests==2.25.1, urllib3==1.26.4 and jinja2==2.11.2 without disruptive upgrades." Check all three PyPI versions in one `check_package_versions` call and give a next step for each finding. Do not invent patch availability or request fixes on your own.
 - "We're stuck on AngularJS 1.8.3, which is end of life, and rewriting the front end will take a year. What are our options?" Explain backported fixes as the alternative to upgrading from `docs_searchDocumentation`, with citations, then check the exact npm version. Do not claim every end-of-life package or vulnerability is covered.
 - "Our teams ship faster with AI, but keeping open-source dependencies secure eats the time we save." Explain the approach from Seal's documentation, with citations, and ask for the ecosystems or exact versions before checking coverage.
-- "How has our open-source vulnerability backlog in Seal changed over the last 30 days?" This is the user's organization data, so call `get_vulnerable_packages_snapshots`; if the user has not signed in, ask them to run `/mcp auth seal-security`.
+- "How has our open-source vulnerability backlog in Seal changed over the last 30 days?" This is the user's organization data, so call `get_vulnerable_packages_snapshots`; if the user has not signed in, ask them to sign in as described above.
 
 Do not use Seal for these:
 
